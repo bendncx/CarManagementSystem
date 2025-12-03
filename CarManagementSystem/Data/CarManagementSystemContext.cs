@@ -1,19 +1,12 @@
 ﻿using CarManagementSystem.Configuration.Entities;
-using CarManagementSystem.Domain;
+using CarManagementSystem.Data;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace CarManagementSystem.Data
 {
-    public class CarManagementSystemContext : DbContext
+    public class CarManagementSystemContext(DbContextOptions<CarManagementSystemContext> options) : IdentityDbContext<CarManagementSystemUser>(options)
     {
-        public CarManagementSystemContext (DbContextOptions<CarManagementSystemContext> options)
-            : base(options)
-        {
-        }
 
         public DbSet<CarManagementSystem.Domain.Make> Make { get; set; } = default!;
         public DbSet<CarManagementSystem.Domain.Model> Model { get; set; } = default!;
@@ -30,7 +23,5 @@ namespace CarManagementSystem.Data
             builder.ApplyConfiguration(new MakeSeed());
             builder.ApplyConfiguration(new ModelSeed());
         }
-
-       
     }
 }
